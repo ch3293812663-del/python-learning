@@ -1,0 +1,253 @@
+{
+  "stage_id": 5,
+  "stage_title": "条件判断 if/elif/else",
+  "lessons": [
+    {
+      "id": "5-1",
+      "title": "if 语句与缩进规则",
+      "order": 1,
+      "concept": "if 条件判断",
+      "explanation": "<p><code>if</code> 语句让程序能<strong>根据条件做出决策</strong>。如果条件成立（True），就执行下面缩进的代码；如果不成立，就跳过。</p><p>写法：<code>if 条件:</code>，注意<strong>冒号不能丢</strong>。冒号下面一行必须<strong>缩进</strong>（按 4 个空格或 Tab），缩进的代码属于 if 的「管辖范围」。</p><p><strong>缩进是 Python 最重要的语法规则之一</strong>——它不像其他语言用大括号 {}，而是用缩进来表示代码块。</p>",
+      "syntax_template": "if 条件:\n    条件成立时执行的代码（注意缩进！）\n\n# 没有缩进的代码不受 if 控制，总会执行",
+      "key_points": [
+        "if 后面必须有<strong>冒号 :</strong>",
+        "if 下面的代码要<strong>缩进 4 个空格</strong>",
+        "条件成立（True）才执行缩进代码，不成立就跳过",
+        "缩进必须统一：不能用空格和 Tab 混用"
+      ],
+      "examples": [
+        {
+          "title": "示例 1：判断及格",
+          "code": "score = 85\nif score >= 60:\n    print(\"恭喜，你及格了！\")\nprint(\"程序结束\")",
+          "expected_input": "",
+          "expected_output": "恭喜，你及格了！\n程序结束",
+          "explanation": "85 >= 60 成立，所以执行缩进的 print。最后一行不缩进，所以总会执行"
+        },
+        {
+          "title": "示例 2：条件不成立时",
+          "code": "score = 55\nif score >= 60:\n    print(\"恭喜，你及格了！\")\nprint(\"程序结束\")",
+          "expected_input": "",
+          "expected_output": "程序结束",
+          "explanation": "55 >= 60 不成立，跳过了缩进的 print，只执行了最后一行"
+        },
+        {
+          "title": "示例 3：多个条件",
+          "code": "age = 20\nhas_id = True\nif age >= 18 and has_id:\n    print(\"允许进入\")\n    print(\"欢迎光临\")",
+          "expected_input": "",
+          "expected_output": "允许进入\n欢迎光临",
+          "explanation": "两个条件用 and 连接，都满足才执行。缩进的两行都会执行"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ex-5-1-1",
+          "type": "code",
+          "title": "练习 1：判断正数",
+          "description": "创建变量 num = 10，用 if 判断如果 num > 0，就输出\"是正数\"。",
+          "answer": "num = 10\nif num > 0:\n    print(\"是正数\")",
+          "judge_mode": "exact",
+          "test_cases": [{"input": "", "expected_output": "是正数"}]
+        },
+        {
+          "id": "ex-5-1-2",
+          "type": "code",
+          "title": "练习 2：判断成年",
+          "description": "创建变量 age = 16，用 if 判断如果 age >= 18，就输出\"已成年\"。注意：age 是 16，条件不成立，应该没有输出。",
+          "answer": "age = 16\nif age >= 18:\n    print(\"已成年\")",
+          "judge_mode": "exact",
+          "test_cases": [{"input": "", "expected_output": ""}]
+        }
+      ]
+    },
+    {
+      "id": "5-2",
+      "title": "if-else 二选一",
+      "order": 2,
+      "concept": "if-else 分支",
+      "explanation": "<p><code>if-else</code> 实现<strong>二选一</strong>的分支：条件成立执行 if 下面的代码，<strong>不成立则执行 else 下面的代码</strong>。</p><p>不管条件成立与否，<strong>总会执行其中一个分支</strong>，不会两个都执行，也不会都不执行。</p>",
+      "syntax_template": "if 条件:\n    条件成立时执行\nelse:\n    条件不成立时执行",
+      "key_points": [
+        "else 后面也必须有<strong>冒号 :</strong>",
+        "if 和 else 的缩进级别相同（对齐）",
+        "两个分支<strong>只会执行一个</strong>",
+        "else 不能单独使用，必须跟在 if 后面"
+      ],
+      "examples": [
+        {
+          "title": "示例 1：判断奇偶",
+          "code": "num = 7\nif num % 2 == 0:\n    print(\"偶数\")\nelse:\n    print(\"奇数\")",
+          "expected_input": "",
+          "expected_output": "奇数",
+          "explanation": "7 % 2 = 1（不等于0），条件不成立，执行 else 分支"
+        },
+        {
+          "title": "示例 2：及格/不及格",
+          "code": "score = 58\nif score >= 60:\n    print(\"及格\")\nelse:\n    print(\"不及格\")",
+          "expected_input": "",
+          "expected_output": "不及格",
+          "explanation": "58 < 60，不满足 if 条件，走向 else"
+        },
+        {
+          "title": "示例 3：用 input 接收判断",
+          "code": "age = int(input(\"年龄：\"))\nif age >= 18:\n    print(\"可以考驾照\")\nelse:\n    print(\"还不可以考驾照\")",
+          "expected_input": "16",
+          "expected_output": "年龄：16\n还不可以考驾照",
+          "explanation": "结合 input 使用：输入 16，不满足条件，执行 else"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ex-5-2-1",
+          "type": "code",
+          "title": "练习 1：判断奇偶",
+          "description": "创建变量 x = 12，判断它是否为偶数（能被 2 整除），是则输出\"偶数\"，否则输出\"奇数\"。",
+          "answer": "x = 12\nif x % 2 == 0:\n    print(\"偶数\")\nelse:\n    print(\"奇数\")",
+          "judge_mode": "exact",
+          "test_cases": [{"input": "", "expected_output": "偶数"}]
+        },
+        {
+          "id": "ex-5-2-2",
+          "type": "code",
+          "title": "练习 2：温度判断",
+          "description": "用户输入一个温度（整数，提示语\"温度：\"），如果 >= 30 输出\"热\"，否则输出\"不热\"。",
+          "answer": "t = int(input(\"温度：\"))\nif t >= 30:\n    print(\"热\")\nelse:\n    print(\"不热\")",
+          "judge_mode": "exact",
+          "test_cases": [
+            {"input": "35", "expected_output": "温度：35\n热"},
+            {"input": "25", "expected_output": "温度：25\n不热"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5-3",
+      "title": "if-elif-else 多分支",
+      "order": 3,
+      "concept": "if-elif-else",
+      "explanation": "<p>当有<strong>多个条件</strong>需要判断时，用 <code>elif</code>（else if 的缩写）。</p><p>程序<strong>从上到下依次检查</strong>每个条件，一旦某个条件成立，执行对应的代码后<strong>直接跳出</strong>，不再检查后面的条件。</p><p>最后的 <code>else</code> 是可选的，当所有条件都不成立时执行。</p>",
+      "syntax_template": "if 条件1:\n    条件1成立时执行\nelif 条件2:\n    条件1不成立但条件2成立时执行\nelif 条件3:\n    前面都不成立但条件3成立时执行\nelse:\n    所有条件都不成立时执行",
+      "key_points": [
+        "<code>elif</code> 可以有<strong>多个</strong>，按顺序检查",
+        "一旦某个条件成立，<strong>后面的条件不再检查</strong>",
+        "最后一个 <code>else</code> 可写可不写",
+        "条件顺序很重要，把最严格/最优先的放在前面"
+      ],
+      "examples": [
+        {
+          "title": "示例 1：成绩评级",
+          "code": "score = 85\nif score >= 90:\n    print(\"优秀\")\nelif score >= 80:\n    print(\"良好\")\nelif score >= 60:\n    print(\"及格\")\nelse:\n    print(\"不及格\")",
+          "expected_input": "",
+          "expected_output": "良好",
+          "explanation": "先检查 >=90（不成立），再检查 >=80（成立！），输出\"良好\"后就跳出了"
+        },
+        {
+          "title": "示例 2：条件顺序的重要性",
+          "code": "score = 95\n# 错误写法：>=60 放在最前面\nif score >= 60:\n    print(\"及格\")\nelif score >= 90:\n    print(\"优秀\")\nelse:\n    print(\"不及格\")",
+          "expected_input": "",
+          "expected_output": "及格",
+          "explanation": "95 分明是优秀，但因为 >=60 先被检查且成立，直接输出\"及格\"就结束了。>=90 根本没机会检查！"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ex-5-3-1",
+          "type": "code",
+          "title": "练习 1：成绩等级",
+          "description": "创建变量 score = 78。判断成绩等级：>=90 输出\"A\"，>=80 输出\"B\"，>=70 输出\"C\"，>=60 输出\"D\"，其余输出\"F\"。",
+          "answer": "score = 78\nif score >= 90:\n    print(\"A\")\nelif score >= 80:\n    print(\"B\")\nelif score >= 70:\n    print(\"C\")\nelif score >= 60:\n    print(\"D\")\nelse:\n    print(\"F\")",
+          "judge_mode": "exact",
+          "test_cases": [{"input": "", "expected_output": "C"}]
+        },
+        {
+          "id": "ex-5-3-2",
+          "type": "code",
+          "title": "练习 2：体重评价",
+          "description": "用户输入体重（整数，提示语\"体重（kg）：\"）。<60 输出\"偏瘦\"，60~80 输出\"标准\"，>80 输出\"偏重\"。",
+          "answer": "w = int(input(\"体重（kg）：\"))\nif w < 60:\n    print(\"偏瘦\")\nelif w <= 80:\n    print(\"标准\")\nelse:\n    print(\"偏重\")",
+          "judge_mode": "exact",
+          "test_cases": [
+            {"input": "55", "expected_output": "体重（kg）：55\n偏瘦"},
+            {"input": "70", "expected_output": "体重（kg）：70\n标准"},
+            {"input": "90", "expected_output": "体重（kg）：90\n偏重"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5-4",
+      "title": "嵌套 if 条件",
+      "order": 4,
+      "concept": "嵌套 if",
+      "explanation": "<p>在 if 的缩进代码块里面<strong>再写 if</strong>，就是嵌套条件——先检查外层条件，满足后再检查内层条件。</p><p>就像层层筛选：先看有没有资格，再看符不符合具体条件。</p>",
+      "syntax_template": "if 外层条件:\n    print(\"外层通过\")\n    if 内层条件:\n        print(\"内层也通过\")\n    else:\n        print(\"内层未通过\")",
+      "key_points": [
+        "内层 if 必须比外层 if <strong>再多缩进一级</strong>",
+        "外层条件不成立，内层<strong>根本不会执行</strong>",
+        "不要嵌套太深，一般 2-3 层就够了，多了影响可读性"
+      ],
+      "examples": [
+        {
+          "title": "示例 1：会员折扣",
+          "code": "is_member = True\ntotal = 500\nif is_member:\n    print(\"您是会员\")\n    if total >= 300:\n        print(\"享受 8 折优惠\")\n    else:\n        print(\"满 300 才能打折\")",
+          "expected_input": "",
+          "expected_output": "您是会员\n享受 8 折优惠",
+          "explanation": "先判断是不是会员（是），再判断金额够不够（够），享受优惠"
+        },
+        {
+          "title": "示例 2：登录验证",
+          "code": "username = input(\"用户名：\")\nif username == \"admin\":\n    password = input(\"密码：\")\n    if password == \"123456\":\n        print(\"登录成功\")\n    else:\n        print(\"密码错误\")\nelse:\n    print(\"用户名不存在\")",
+          "expected_input": "admin\n123456",
+          "expected_output": "用户名：admin\n密码：123456\n登录成功",
+          "explanation": "先验证用户名，正确后才让输密码。这是典型的登录流程"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ex-5-4-1",
+          "type": "code",
+          "title": "练习 1：书店折扣",
+          "description": "创建变量 member=True, amount=200。先判断是否为会员，是会员则进一步判断：amount >= 200 输出\"7折\"，否则输出\"8折\"。不是会员直接输出\"原价\"。",
+          "answer": "member = True\namount = 200\nif member:\n    if amount >= 200:\n        print(\"7折\")\n    else:\n        print(\"8折\")\nelse:\n    print(\"原价\")",
+          "judge_mode": "exact",
+          "test_cases": [{"input": "", "expected_output": "7折"}]
+        },
+        {
+          "id": "ex-5-4-2",
+          "type": "code",
+          "title": "练习 2：年份判断",
+          "description": "用户输入一个年份（提示语\"年份：\"）。如果是闰年输出\"闰年\"，否则输出\"平年\"。闰年规则：能被 4 整除但不能被 100 整除，或者能被 400 整除。提示：用嵌套 if 或 and/or 组合都行。",
+          "answer": "year = int(input(\"年份：\"))\nif (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0):\n    print(\"闰年\")\nelse:\n    print(\"平年\")",
+          "judge_mode": "exact",
+          "test_cases": [
+            {"input": "2024", "expected_output": "年份：2024\n闰年"},
+            {"input": "2025", "expected_output": "年份：2025\n平年"},
+            {"input": "2000", "expected_output": "年份：2000\n闰年"}
+          ]
+        }
+      ]
+    }
+  ],
+  "merge_exercises": [
+    {
+      "id": "merge-5",
+      "title": "综合练习：成绩等级判定器",
+      "trigger_after_lessons": ["5-1", "5-2", "5-3", "5-4"],
+      "description": "综合运用 if-elif-else 和 input，制作一个完整的成绩等级判定程序",
+      "exercises": [
+        {
+          "id": "merge-5-1",
+          "title": "成绩等级判定器",
+          "description": "用户输入一个 0~100 的分数（提示语\"请输入成绩：\"），程序先判断分数是否在有效范围（0~100），如果无效输出\"成绩无效\"；有效则按以下规则输出等级：\n90~100 → A\n80~89 → B\n70~79 → C\n60~69 → D\n0~59 → F",
+          "answer": "score = int(input(\"请输入成绩：\"))\nif score < 0 or score > 100:\n    print(\"成绩无效\")\nelse:\n    if score >= 90:\n        print(\"A\")\n    elif score >= 80:\n        print(\"B\")\n    elif score >= 70:\n        print(\"C\")\n    elif score >= 60:\n        print(\"D\")\n    else:\n        print(\"F\")",
+          "judge_mode": "exact",
+          "test_cases": [
+            {"input": "95", "expected_output": "请输入成绩：95\nA"},
+            {"input": "72", "expected_output": "请输入成绩：72\nC"},
+            {"input": "55", "expected_output": "请输入成绩：55\nF"},
+            {"input": "120", "expected_output": "请输入成绩：120\n成绩无效"}
+          ]
+        }
+      ]
+    }
+  ]
+}

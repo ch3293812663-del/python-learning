@@ -1,0 +1,362 @@
+{
+  "stage_id": 2,
+  "stage_title": "变量与数据类型",
+  "lessons": [
+    {
+      "id": "2-1",
+      "title": "什么是变量",
+      "order": 1,
+      "concept": "变量 (variable)",
+      "explanation": "<p><strong>变量</strong>就像一个有名字的<strong>盒子</strong>，你可以把数据放进去，用名字来访问它。</p><p>在 Python 中创建变量非常简单：<code>变量名 = 值</code>。等号 <code>=</code> 叫<strong>赋值运算符</strong>，意思是把右边的值<strong>装进</strong>左边的变量里。</p><p>变量名可以包含字母、数字、下划线，但<strong>不能以数字开头</strong>。习惯上变量名全部用小写，单词之间用下划线连接（如 <code>student_name</code>）。</p>",
+      "syntax_template": "变量名 = 值",
+      "key_points": [
+        "<code>=</code> 是赋值，不是数学里的\"等于\"",
+        "变量名不能以数字开头，不能用 Python 关键字（如 print、if）",
+        "变量可以随时修改，新值会覆盖旧值",
+        "Python 是动态语言，变量不需要声明类型"
+      ],
+      "examples": [
+        {
+          "title": "示例 1：创建并使用变量",
+          "code": "name = \"小明\"\nprint(name)",
+          "expected_input": "",
+          "expected_output": "小明",
+          "explanation": "把字符串\"小明\"存到变量 name 中，再用 print(name) 输出"
+        },
+        {
+          "title": "示例 2：变量可以修改",
+          "code": "score = 80\nprint(\"第一次成绩:\", score)\nscore = 95\nprint(\"第二次成绩:\", score)",
+          "expected_input": "",
+          "expected_output": "第一次成绩: 80\n第二次成绩: 95",
+          "explanation": "score 先被赋值 80，后来又被覆盖为 95"
+        },
+        {
+          "title": "示例 3：多个变量",
+          "code": "name = \"小红\"\nage = 19\nprint(name, age)",
+          "expected_input": "",
+          "expected_output": "小红 19",
+          "explanation": "可以创建多个变量分别存储不同数据"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ex-2-1-1",
+          "type": "code",
+          "title": "练习 1：创建变量",
+          "description": "创建一个变量 city，赋值为\"北京\"，然后用 print() 输出这个变量",
+          "answer": "city = \"北京\"\nprint(city)",
+          "judge_mode": "exact",
+          "test_cases": [
+            {
+              "input": "",
+              "expected_output": "北京"
+            }
+          ]
+        },
+        {
+          "id": "ex-2-1-2",
+          "type": "code",
+          "title": "练习 2：变量修改",
+          "description": "创建变量 x = 10，然后用 print 输出它；接着把 x 改成 20，再输出一次。让输出显示为两行。",
+          "answer": "x = 10\nprint(x)\nx = 20\nprint(x)",
+          "judge_mode": "exact",
+          "test_cases": [
+            {
+              "input": "",
+              "expected_output": "10\n20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2-2",
+      "title": "整数 int",
+      "order": 2,
+      "concept": "int 类型",
+      "explanation": "<p><code>int</code>（integer 的缩写）就是<strong>整数</strong>——没有小数点的数字。比如：0, 1, -5, 100, 2024。</p><p>Python 可以处理很大很大的整数，不像有些语言会溢出。你可以用 <code>type()</code> 函数查看一个变量的类型。</p><p>整数之间可以做加减乘除等运算（后续会详细学）。</p>",
+      "syntax_template": "x = 整数\nprint(type(x))  # 查看类型",
+      "key_points": [
+        "整数写的时候<strong>不加引号</strong>（加引号就变成字符串了）",
+        "Python 中的整数<strong>没有大小限制</strong>",
+        "用 <code>type()</code> 可以检查变量的类型",
+        "整数是数字，可以做数学运算"
+      ],
+      "examples": [
+        {
+          "title": "示例 1：整数变量",
+          "code": "age = 20\nprint(\"年龄:\", age)\nprint(\"类型:\", type(age))",
+          "expected_input": "",
+          "expected_output": "年龄: 20\n类型: <class 'int'>",
+          "explanation": "20 是 int 类型。注意写数字时没加引号"
+        },
+        {
+          "title": "示例 2：整数 vs 字符串",
+          "code": "a = 100\nb = \"100\"\nprint(type(a))\nprint(type(b))",
+          "expected_input": "",
+          "expected_output": "<class 'int'>\n<class 'str'>",
+          "explanation": "加不加引号决定了变量的类型！100 是数字，\"100\" 是文字"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ex-2-2-1",
+          "type": "code",
+          "title": "练习 1：创建整数变量",
+          "description": "创建一个变量 year 赋值为 2025，然后用 print 输出它的值和类型",
+          "answer": "year = 2025\nprint(year)\nprint(type(year))",
+          "judge_mode": "contains",
+          "test_cases": [
+            {
+              "input": "",
+              "expected_output_contains": [
+                "2025",
+                "int"
+              ],
+              "expected_output": null
+            }
+          ]
+        },
+        {
+          "id": "ex-2-2-2",
+          "type": "code",
+          "title": "练习 2：区分数字和字符串",
+          "description": "创建两个变量：a = 123（整数）和 b = \"123\"（字符串），分别用 type() 输出它们的类型",
+          "answer": "a = 123\nb = \"123\"\nprint(type(a))\nprint(type(b))",
+          "judge_mode": "contains",
+          "test_cases": [
+            {
+              "input": "",
+              "expected_output_contains": [
+                "int",
+                "str"
+              ],
+              "expected_output": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2-3",
+      "title": "浮点数 float",
+      "order": 3,
+      "concept": "float 类型",
+      "explanation": "<p><code>float</code>（浮点数）就是<strong>带小数点的数字</strong>。比如：3.14, -0.5, 1.0, 98.6。</p><p>注意：<code>1</code> 和 <code>1.0</code> 在 Python 中是<strong>不同类型</strong>！1 是 int，1.0 是 float。</p>",
+      "syntax_template": "x = 3.14\nprint(type(x))  # float",
+      "key_points": [
+        "有小数点的数字<strong>自动</strong>是 float 类型",
+        "<code>1.0</code> 是 float，<code>1</code> 是 int，类型不同",
+        "科学记数法：<code>1.5e3</code> 表示 1500.0"
+      ],
+      "examples": [
+        {
+          "title": "示例 1：浮点数变量",
+          "code": "height = 1.75\nweight = 68.5\nprint(\"身高:\", height, \"米\")\nprint(\"体重:\", weight, \"公斤\")\nprint(type(height))",
+          "expected_input": "",
+          "expected_output": "身高: 1.75 米\n体重: 68.5 公斤\n<class 'float'>",
+          "explanation": "只要有小数点就是 float 类型"
+        },
+        {
+          "title": "示例 2：int vs float",
+          "code": "a = 5\nb = 5.0\nprint(type(a))\nprint(type(b))",
+          "expected_input": "",
+          "expected_output": "<class 'int'>\n<class 'float'>",
+          "explanation": "类型不同但是数值可以相等"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ex-2-3-1",
+          "type": "code",
+          "title": "练习 1：创建浮点数",
+          "description": "创建变量 pi = 3.14159，用 print 输出它的值，再用 type() 输出它的类型",
+          "answer": "pi = 3.14159\nprint(pi)\nprint(type(pi))",
+          "judge_mode": "contains",
+          "test_cases": [
+            {
+              "input": "",
+              "expected_output_contains": [
+                "3.14159",
+                "float"
+              ],
+              "expected_output": null
+            }
+          ]
+        },
+        {
+          "id": "ex-2-3-2",
+          "type": "code",
+          "title": "练习 2：区分 int 和 float",
+          "description": "创建 a = 10 和 b = 10.0，分别输出它们的类型。输出包含 int 和 float。",
+          "answer": "a = 10\nb = 10.0\nprint(type(a))\nprint(type(b))",
+          "judge_mode": "contains",
+          "test_cases": [
+            {
+              "input": "",
+              "expected_output_contains": [
+                "int",
+                "float"
+              ],
+              "expected_output": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2-4",
+      "title": "字符串 str",
+      "order": 4,
+      "concept": "str 类型",
+      "explanation": "<p><code>str</code>（string 的缩写）就是<strong>字符串</strong>——一串文字。所有用引号包起来的内容都是字符串。</p><p>字符串之间可以用 <code>+</code> 拼接，用 <code>*</code> 重复。</p>",
+      "syntax_template": "s = \"一段文字\"\nprint(s + s)      # 拼接\nprint(s * 3)      # 重复",
+      "key_points": [
+        "所有用引号包起来的内容都是<strong>字符串 str</strong>",
+        "用 <code>+</code> 把两个字符串拼在一起",
+        "用 <code>* 数字</code> 把字符串重复多次",
+        "数字加引号就变成字符串了，不再是数字"
+      ],
+      "examples": [
+        {
+          "title": "示例 1：字符串拼接 +",
+          "code": "first = \"你好\"\nsecond = \"世界\"\nresult = first + \"，\" + second\nprint(result)",
+          "expected_input": "",
+          "expected_output": "你好，世界",
+          "explanation": "用 + 号可以把多个字符串拼接起来"
+        },
+        {
+          "title": "示例 2：字符串重复 *",
+          "code": "line = \"=\" * 20\nprint(line)\nprint(\"Hello\" * 3)",
+          "expected_input": "",
+          "expected_output": "====================\nHelloHelloHello",
+          "explanation": "\"=\" * 20 表示把 = 重复 20 次"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ex-2-4-1",
+          "type": "code",
+          "title": "练习 1：字符串拼接",
+          "description": "创建两个变量 a=\"你好\" 和 b=\"同学\"，用 + 拼接后输出，结果为\"你好同学\"",
+          "answer": "a = \"你好\"\nb = \"同学\"\nprint(a + b)",
+          "judge_mode": "exact",
+          "test_cases": [
+            {
+              "input": "",
+              "expected_output": "你好同学"
+            }
+          ]
+        },
+        {
+          "id": "ex-2-4-2",
+          "type": "code",
+          "title": "练习 2：字符串重复",
+          "description": "用 * 操作符输出一条分割线，由 30 个短横线 \"-\" 组成",
+          "answer": "print(\"-\" * 30)",
+          "judge_mode": "exact",
+          "test_cases": [
+            {
+              "input": "",
+              "expected_output": "------------------------------"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2-5",
+      "title": "布尔 bool",
+      "order": 5,
+      "concept": "bool 类型",
+      "explanation": "<p><code>bool</code>（boolean 的缩写）是<strong>布尔类型</strong>，只有两个值：<code>True</code>（真）和 <code>False</code>（假）。</p><p>布尔值通常来自<strong>比较运算</strong>的结果。比如 <code>5 > 3</code> 的结果是 <code>True</code>，<code>1 == 2</code> 的结果是 <code>False</code>。</p><p>注意：True 和 False 首字母<strong>必须大写</strong>！</p>",
+      "syntax_template": "result = 5 > 3    # True\nprint(type(result))  # bool",
+      "key_points": [
+        "布尔类型只有 <strong>True</strong> 和 <strong>False</strong> 两个值",
+        "首字母<strong>必须大写</strong>",
+        "比较运算符产生布尔值：<code>> < == != >= <=</code>",
+        "<code>==</code> 是比较相等，<code>=</code> 是赋值，不一样"
+      ],
+      "examples": [
+        {
+          "title": "示例 1：比较产生布尔值",
+          "code": "print(10 > 5)\nprint(3 == 4)\nprint(20 >= 18)",
+          "expected_input": "",
+          "expected_output": "True\nFalse\nTrue",
+          "explanation": "每个比较运算的结果要么是 True 要么是 False"
+        },
+        {
+          "title": "示例 2：布尔值存到变量",
+          "code": "is_adult = 18 >= 18\nprint(\"成年?\", is_adult)",
+          "expected_input": "",
+          "expected_output": "成年? True",
+          "explanation": "布尔值可以像其他类型一样存到变量中"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ex-2-5-1",
+          "type": "code",
+          "title": "练习 1：比较大小",
+          "description": "用 print 输出以下比较的结果：100 > 99",
+          "answer": "print(100 > 99)",
+          "judge_mode": "exact",
+          "test_cases": [
+            {
+              "input": "",
+              "expected_output": "True"
+            }
+          ]
+        },
+        {
+          "id": "ex-2-5-2",
+          "type": "code",
+          "title": "练习 2：判断相等",
+          "description": "用 print 输出：\"abc\" == \"abc\" 的结果（注意是两个等号）",
+          "answer": "print(\"abc\" == \"abc\")",
+          "judge_mode": "exact",
+          "test_cases": [
+            {
+              "input": "",
+              "expected_output": "True"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "merge_exercises": [
+    {
+      "id": "merge-2",
+      "title": "综合练习：变量与类型结合",
+      "trigger_after_lessons": [
+        "2-1",
+        "2-2",
+        "2-3",
+        "2-4",
+        "2-5"
+      ],
+      "description": "综合运用 print、变量、以及各种数据类型",
+      "exercises": [
+        {
+          "id": "merge-2-1",
+          "title": "个人信息展示",
+          "description": "创建三个变量分别存储你的姓名（字符串）、年龄（整数）、身高（浮点数，单位米），然后用 print 一次性输出。格式：姓名: XXX, 年龄: XX, 身高: X.XX米",
+          "answer": "name = \"小明\"\nage = 20\nheight = 1.75\nprint(\"姓名:\", name, \"年龄:\", age, \"身高:\", height, \"米\")",
+          "judge_mode": "contains",
+          "test_cases": [
+            {
+              "input": "",
+              "expected_output_contains": [
+                "姓名",
+                "年龄",
+                "身高"
+              ],
+              "expected_output": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

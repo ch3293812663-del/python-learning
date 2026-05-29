@@ -1,0 +1,327 @@
+{
+  "stage_id": 4,
+  "stage_title": "运算符",
+  "lessons": [
+    {
+      "id": "4-1",
+      "title": "算术运算符",
+      "order": 1,
+      "concept": "+ - * / // % **",
+      "explanation": "<p>Python 支持所有基本数学运算，运算符和数学里写的基本一样：</p><ul><li><code>+</code> 加法</li><li><code>-</code> 减法</li><li><code>*</code> 乘法</li><li><code>/</code> 除法（结果永远是 float）</li><li><code>//</code> 整除（向下取整，丢掉小数部分）</li><li><code>%</code> 取余（也叫模运算，得到除法的余数）</li><li><code>**</code> 幂运算（次方）</li></ul><p><strong>特别区分 <code>/</code> 和 <code>//</code>：</strong></p><p><code>10 / 3</code> 结果是 <code>3.333...</code>（带小数），但 <code>10 // 3</code> 结果是 <code>3</code>（整数，直接丢掉小数部分）。</p><p><strong>运算优先级</strong>和数学一样：先乘除后加减，有括号先算括号。</p>",
+      "syntax_template": "print(10 + 5)      # 15\nprint(10 / 3)      # 3.333...\nprint(10 // 3)     # 3（整除）\nprint(10 % 3)      # 1（余数）\nprint(2 ** 10)     # 1024（2的10次方）",
+      "key_points": [
+        "<code>/</code> 总是返回浮点数，<code>//</code> 返回整数（丢掉小数部分）",
+        "<code>%</code> 取余数，比如 <code>17 % 5</code> 结果是 <code>2</code>",
+        "<code>**</code> 是幂运算，<code>2 ** 10</code> = 1024",
+        "运算顺序：<code>**</code> > <code>* / // %</code> > <code>+ -</code>，用括号可以改变顺序"
+      ],
+      "examples": [
+        {
+          "title": "示例 1：基本运算",
+          "code": "print(3 + 5)\nprint(10 - 3)\nprint(4 * 6)\nprint(15 / 4)",
+          "expected_input": "",
+          "expected_output": "8\n7\n24\n3.75",
+          "explanation": "加减乘除，和数学课上学的一样"
+        },
+        {
+          "title": "示例 2：整除和取余",
+          "code": "print(\"10 / 3 =\", 10 / 3)\nprint(\"10 // 3 =\", 10 // 3)\nprint(\"10 % 3 =\", 10 % 3)",
+          "expected_input": "",
+          "expected_output": "10 / 3 = 3.3333333333333335\n10 // 3 = 3\n10 % 3 = 1",
+          "explanation": "/ 得到完整结果（带小数），// 只要整数商，% 只要余数"
+        },
+        {
+          "title": "示例 3：幂运算",
+          "code": "print(\"2的10次方:\", 2 ** 10)\nprint(\"3的4次方:\", 3 ** 4)\nprint(\"100的0.5次方（即开根号）:\", 100 ** 0.5)",
+          "expected_input": "",
+          "expected_output": "2的10次方: 1024\n3的4次方: 81\n100的0.5次方（即开根号）: 10.0",
+          "explanation": "** 表示幂运算，** 0.5 等同于开平方根"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ex-4-1-1",
+          "type": "code",
+          "title": "练习 1：基本计算",
+          "description": "用 print 分别输出以下三个算式的结果：\n1. 123 + 456\n2. 1000 - 357\n3. 12 * 34",
+          "answer": "print(123 + 456)\nprint(1000 - 357)\nprint(12 * 34)",
+          "judge_mode": "exact",
+          "test_cases": [
+            {
+              "input": "",
+              "expected_output": "579\n643\n408"
+            }
+          ]
+        },
+        {
+          "id": "ex-4-1-2",
+          "type": "code",
+          "title": "练习 2：整除和取余",
+          "description": "有一箱苹果共 100 个，分给 6 个人。请用 // 计算每人分到几个，用 % 计算还剩几个。输出两行数字。",
+          "answer": "print(100 // 6)\nprint(100 % 6)",
+          "judge_mode": "exact",
+          "test_cases": [
+            {
+              "input": "",
+              "expected_output": "16\n4"
+            }
+          ]
+        },
+        {
+          "id": "ex-4-1-3",
+          "type": "code",
+          "title": "练习 3：幂运算",
+          "description": "计算并输出 2 的 8 次方。",
+          "answer": "print(2 ** 8)",
+          "judge_mode": "exact",
+          "test_cases": [
+            {
+              "input": "",
+              "expected_output": "256"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4-2",
+      "title": "赋值运算符",
+      "order": 2,
+      "concept": "= += -= *= /=",
+      "explanation": "<p>之前学的 <code>=</code> 是基础赋值。Python 还提供了<strong>复合赋值运算符</strong>，让代码更简洁：</p><ul><li><code>x += 5</code> 等同于 <code>x = x + 5</code></li><li><code>x -= 3</code> 等同于 <code>x = x - 3</code></li><li><code>x *= 2</code> 等同于 <code>x = x * 2</code></li><li><code>x /= 2</code> 等同于 <code>x = x / 2</code></li></ul><p>简单说就是把运算和赋值合并到一步。</p>",
+      "syntax_template": "x = 10\nx += 5    # x 现在是 15\nx *= 2    # x 现在是 30\nprint(x)",
+      "key_points": [
+        "<code>+=</code> 就是自己加一个数",
+        "<code>-=</code> 就是自己减一个数",
+        "复合赋值是简写，结果和分两步写完全一样",
+        "注意不要写成 <code>=+</code>（顺序错了）"
+      ],
+      "examples": [
+        {
+          "title": "示例 1：+= 累加",
+          "code": "score = 80\nprint(\"初始:\", score)\nscore += 10\nprint(\"加分后:\", score)\nscore += 5\nprint(\"再加分:\", score)",
+          "expected_input": "",
+          "expected_output": "初始: 80\n加分后: 90\n再加分: 95",
+          "explanation": "每次 += 都在原值的基础上累加"
+        },
+        {
+          "title": "示例 2：各种复合赋值",
+          "code": "x = 100\nprint(\"初始:\", x)\nx -= 30\nprint(\"-30:\", x)\nx *= 2\nprint(\"*2:\", x)\nx //= 7\nprint(\"//7:\", x)",
+          "expected_input": "",
+          "expected_output": "初始: 100\n-30: 70\n*2: 140\n//7: 20",
+          "explanation": "每种运算符都有对应的复合赋值版本"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ex-4-2-1",
+          "type": "code",
+          "title": "练习 1：使用 +=",
+          "description": "创建变量 x = 50，然后用 += 给它加 25，输出最终 x 的值。",
+          "answer": "x = 50\nx += 25\nprint(x)",
+          "judge_mode": "exact",
+          "test_cases": [
+            {
+              "input": "",
+              "expected_output": "75"
+            }
+          ]
+        },
+        {
+          "id": "ex-4-2-2",
+          "type": "code",
+          "title": "练习 2：连续运算",
+          "description": "创建变量 n = 100，依次进行：n -= 20，n //= 4，n **= 2。输出最终结果。",
+          "answer": "n = 100\nn -= 20\nn //= 4\nn **= 2\nprint(n)",
+          "judge_mode": "exact",
+          "test_cases": [
+            {
+              "input": "",
+              "expected_output": "400"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4-3",
+      "title": "比较运算符",
+      "order": 3,
+      "concept": "== != > < >= <=",
+      "explanation": "<p>比较运算符用来<strong>比较两个值</strong>，结果是 <code>True</code> 或 <code>False</code>（布尔值）：</p><ul><li><code>==</code> 等于（注意是<strong>两个</strong>等号！一个等号是赋值）</li><li><code>!=</code> 不等于</li><li><code>></code> 大于</li><li><code><</code> 小于</li><li><code>>=</code> 大于等于</li><li><code><=</code> 小于等于</li></ul><p>常见的错误是把 <code>==</code> 写成 <code>=</code>。记住：<code>=</code> 是赋值，<code>==</code> 是比较。</p>",
+      "syntax_template": "print(5 > 3)       # True\nprint(10 == 20)    # False\nprint(7 != 7)      # False",
+      "key_points": [
+        "比较结果总是 <strong>True</strong> 或 <strong>False</strong>",
+        "<code>==</code> 是比较相等，<code>=</code> 是赋值，别搞混",
+        "数字和字符串都可以比较（字符串按字母顺序）",
+        "比较运算符常和 if 语句一起用（Stage 5 会学）"
+      ],
+      "examples": [
+        {
+          "title": "示例 1：数字比较",
+          "code": "print(\"5 > 3:\", 5 > 3)\nprint(\"10 == 10:\", 10 == 10)\nprint(\"8 != 8:\", 8 != 8)\nprint(\"7 >= 9:\", 7 >= 9)",
+          "expected_input": "",
+          "expected_output": "5 > 3: True\n10 == 10: True\n8 != 8: False\n7 >= 9: False",
+          "explanation": "每个比较都返回 True 或 False"
+        },
+        {
+          "title": "示例 2：字符串比较",
+          "code": "print(\"'abc' == 'abc':\", \"abc\" == \"abc\")\nprint(\"'abc' == 'ABC':\", \"abc\" == \"ABC\")\nprint(\"'a' < 'b':\", \"a\" < \"b\")",
+          "expected_input": "",
+          "expected_output": "'abc' == 'abc': True\n'abc' == 'ABC': False\n'a' < 'b': True",
+          "explanation": "字符串比较区分大小写！'abc' 和 'ABC' 不相等。字母按顺序比较"
+        },
+        {
+          "title": "示例 3：比较结果存变量",
+          "code": "age = 20\nis_adult = age >= 18\nprint(\"已成年?\", is_adult)\nprint(type(is_adult))",
+          "expected_input": "",
+          "expected_output": "已成年? True\n<class 'bool'>",
+          "explanation": "比较结果可以存到变量中，之后可以用于判断（Stage 5）"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ex-4-3-1",
+          "type": "code",
+          "title": "练习 1：比大小",
+          "description": "用 print 输出以下三个比较的结果：\n1. 100 是否大于 99\n2. 50 是否等于 50\n3. -5 是否小于 0",
+          "answer": "print(100 > 99)\nprint(50 == 50)\nprint(-5 < 0)",
+          "judge_mode": "exact",
+          "test_cases": [
+            {
+              "input": "",
+              "expected_output": "True\nTrue\nTrue"
+            }
+          ]
+        },
+        {
+          "id": "ex-4-3-2",
+          "type": "code",
+          "title": "练习 2：比较并存储",
+          "description": "创建变量 a=10, b=20，创建变量 result 存储 a < b 的比较结果，然后输出 result。",
+          "answer": "a = 10\nb = 20\nresult = a < b\nprint(result)",
+          "judge_mode": "exact",
+          "test_cases": [
+            {
+              "input": "",
+              "expected_output": "True"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4-4",
+      "title": "逻辑运算符",
+      "order": 4,
+      "concept": "and or not",
+      "explanation": "<p>逻辑运算符用来<strong>组合多个条件</strong>：</p><ul><li><code>and</code> —— 两边都为 True 才返回 True（且）</li><li><code>or</code> —— 只要有一边为 True 就返回 True（或）</li><li><code>not</code> —— 取反，True 变 False，False 变 True（非）</li></ul><p>可以把它理解为日常语言中的「并且」「或者」「不是」。</p>",
+      "syntax_template": "print(5 > 3 and 10 > 8)    # True（两边都对）\nprint(5 > 3 and 10 < 8)    # False（右边不对）\nprint(5 < 3 or 10 > 8)     # True（有一边对就行）\nprint(not 5 > 3)           # False（取反）",
+      "key_points": [
+        "<code>and</code> 必须<strong>两边都对</strong>才返回 True",
+        "<code>or</code> 只要<strong>有一边对</strong>就返回 True",
+        "<code>not</code> 把 True 和 False 反过来",
+        "一般用括号把每个条件括起来，更清晰：<code>(a > 5) and (b < 10)</code>"
+      ],
+      "examples": [
+        {
+          "title": "示例 1：and 并且",
+          "code": "age = 20\nhas_ticket = True\ncan_enter = (age >= 18) and has_ticket\nprint(\"可以入场?\", can_enter)",
+          "expected_input": "",
+          "expected_output": "可以入场? True",
+          "explanation": "年龄够 AND 有票 → 可以入场。两个条件都满足才为 True"
+        },
+        {
+          "title": "示例 2：or 或者",
+          "code": "has_coupon = False\nis_vip = True\ncan_discount = has_coupon or is_vip\nprint(\"可以打折?\", can_discount)",
+          "expected_input": "",
+          "expected_output": "可以打折? True",
+          "explanation": "有优惠券 OR 是VIP → 可以打折。满足一个就行"
+        },
+        {
+          "title": "示例 3：not 取反",
+          "code": "is_raining = True\nprint(\"不下雨?\", not is_raining)\n\nscore = 59\npassed = score >= 60\nprint(\"不及格?\", not passed)",
+          "expected_input": "",
+          "expected_output": "不下雨? False\n不及格? True",
+          "explanation": "not 把 True 变成 False，False 变成 True"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ex-4-4-1",
+          "type": "code",
+          "title": "练习 1：and 运算",
+          "description": "用 print 输出 (10 > 5) and (3 < 1) 的结果。",
+          "answer": "print((10 > 5) and (3 < 1))",
+          "judge_mode": "exact",
+          "test_cases": [
+            {
+              "input": "",
+              "expected_output": "False"
+            }
+          ]
+        },
+        {
+          "id": "ex-4-4-2",
+          "type": "code",
+          "title": "练习 2：or 和 not",
+          "description": "用 print 输出以下两个表达式的结果（分两行）：\n1. (5 == 5) or (10 < 0)\n2. not (7 > 3)",
+          "answer": "print((5 == 5) or (10 < 0))\nprint(not (7 > 3))",
+          "judge_mode": "exact",
+          "test_cases": [
+            {
+              "input": "",
+              "expected_output": "True\nFalse"
+            }
+          ]
+        },
+        {
+          "id": "ex-4-4-3",
+          "type": "code",
+          "title": "练习 3：综合逻辑",
+          "description": "判断一个学生的成绩是否在合理范围（0到100之间，含两端）。创建 score=85，用一个逻辑表达式判断 score >= 0 and score <= 100，输出结果。",
+          "answer": "score = 85\nprint((score >= 0) and (score <= 100))",
+          "judge_mode": "exact",
+          "test_cases": [
+            {
+              "input": "",
+              "expected_output": "True"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "merge_exercises": [
+    {
+      "id": "merge-4",
+      "title": "综合练习：简易计算器",
+      "trigger_after_lessons": [
+        "4-1",
+        "4-2",
+        "4-3",
+        "4-4"
+      ],
+      "description": "综合运用算术运算符和 input，做一个能接受用户输入并计算的交互式程序",
+      "exercises": [
+        {
+          "id": "merge-4-1",
+          "title": "双数四则运算器",
+          "description": "让用户输入两个整数，依次输出它们的和、差、积、商（用 / 带小数）。提示语分别用\"第一个数：\"和\"第二个数：\"。\n输出格式示例（输入 10 和 3）：\n10 + 3 = 13\n10 - 3 = 7\n10 * 3 = 30\n10 / 3 = 3.3333333333333335",
+          "answer": "a = int(input(\"第一个数：\"))\nb = int(input(\"第二个数：\"))\nprint(a, \"+\", b, \"=\", a + b)\nprint(a, \"-\", b, \"=\", a - b)\nprint(a, \"*\", b, \"=\", a * b)\nprint(a, \"/\", b, \"=\", a / b)",
+          "judge_mode": "exact",
+          "test_cases": [
+            {
+              "input": "10\n3",
+              "expected_output": "第一个数：10\n第二个数：3\n10 + 3 = 13\n10 - 3 = 7\n10 * 3 = 30\n10 / 3 = 3.3333333333333335"
+            },
+            {
+              "input": "20\n4",
+              "expected_output": "第一个数：20\n第二个数：4\n20 + 4 = 24\n20 - 4 = 16\n20 * 4 = 80\n20 / 4 = 5.0"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

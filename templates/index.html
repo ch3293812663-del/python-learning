@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Python 语法学习工具 — 目录{% endblock %}
+
+{% block content %}
+<div class="index-page">
+    <div class="welcome-card">
+        <h1>欢迎来到 Python 语法学习工具</h1>
+        <p>从零开始，逐个掌握 Python 核心语法。每个知识点讲解后立即动手练习，学完一课再解锁下一课。</p>
+        <div class="stats-row">
+            <div class="stat">
+                <span class="stat-number">{{ completed }}</span>
+                <span class="stat-label">已完成</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number">{{ total }}</span>
+                <span class="stat-label">总课程</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number">{{ (completed / total * 100) | int if total else 0 }}%</span>
+                <span class="stat-label">完成率</span>
+            </div>
+        </div>
+        {% if admin %}
+        <div class="admin-panel">
+            <h4>管理员面板</h4>
+            <button class="btn-unlock-all" onclick="unlockAll()">🔓 解锁全部课程</button>
+            <button class="btn-reset" onclick="resetToInput()">📋 重置进度：只学过 input 之前</button>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="stages-list">
+        {% for stage in stages %}
+        <div class="stage-card">
+            <div class="stage-header" onclick="toggleStage(this)">
+                <span class="stage-title">Stage {{ stage.id }}: {{ stage.title }}</span>
+                <span class="stage-toggle">▼</span>
+            </div>
+            <div class="stage-body">
+                {% for lesson in stage.lessons %}
+                {% set status = progress.get(lesson.id, 'locked') %}
+                <a href="/lesson/{{ lesson.id }}"
+                   class="lesson-item {% if status == 'completed' %}completed{% elif status == 'unlocked' %}unlocked{% else %}locked{% endif %}">
+                    <span class="lesson-icon">
+                        {% if status == 'completed' %}✅
+                        {% elif status == 'unlocked' %}📖
+                        {% else %}🔒
+                        {% endif %}
+                    </span>
+                    <span class="lesson-title">{{ lesson.title }}</span>
+                    {% if status == 'unlocked' %}
+                    <span class="badge badge-new">新课</span>
+                    {% endif %}
+                </a>
+                {% endfor %}
+
+                {% if stage.has_merge %}
+                <div class="merge-section">
+                    <span class="merge-label">🧩 合并练习（完成本阶段所有课后解锁）</span>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+function toggleStage(header) {
+    const body = header.nextElementSibling;
+    const toggle = header.querySelector('.stage-toggle');
+    if (body.style.display === 'none') {
+        body.style.display = 'block';
+        toggle.textContent = '▼';
+    } else {
+        body.style.display = 'none';
+        toggle.textContent = '▶';
+    }
+}
+
+function unlockAll() {
+    if (!confirm('确定要解锁全部课程吗？')) return;
+    fetch('/api/unlock-all', { method: 'POST' })
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            if (data.ok) location.reload();
+            else if (data.error) alert(data.error);
+        });
+}
+
+function resetToInput() {
+    if (!confirm('确定重置进度为"已学完 input 之前全部内容，input 及之后未学"吗？')) return;
+    var completed = [
+        '1-1','1-2','1-3',
+        '2-1','2-2','2-3','2-4','2-5'
+    ];
+    var unlocked = ['3-1'];
+    fetch('/api/set-progress', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({completed: completed, unlocked: unlocked})
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data.ok) location.reload();
+        else if (data.error) alert(data.error);
+    });
+}
+</script>
+{% endblock %}

@@ -1,0 +1,236 @@
+{
+  "stage_id": 1,
+  "stage_title": "print() 输出 —— 与 Python 打招呼",
+  "lessons": [
+    {
+      "id": "1-1",
+      "title": "第一个程序：Hello World",
+      "order": 1,
+      "concept": "print() 函数",
+      "explanation": "<p>每个程序员的第一行代码，几乎都是从 <code>print()</code> 开始的。</p><p><code>print()</code> 是 Python 最常用的<strong>输出函数</strong>。它的作用很简单：<strong>把括号里的内容显示在屏幕上</strong>。</p><p>括号里放什么就显示什么。如果要显示一段文字（我们叫它<strong>字符串 string</strong>），需要用<strong>英文引号</strong>把它包起来。单引号 <code>' '</code> 和双引号 <code>\" \"</code> 都可以，但必须成对出现。</p>",
+      "syntax_template": "print(\"你想说的话\")",
+      "key_points": [
+        "<code>print</code> 是 Python 的内置函数，不用额外导入就能直接用",
+        "文字内容要用<strong>引号</strong>包起来（单引号或双引号都行）",
+        "括号和引号都必须是<strong>英文符号</strong>，中文符号会报错",
+        "一行代码不要太长，Python 一句一行"
+      ],
+      "examples": [
+        {
+          "title": "示例 1：打印一句话",
+          "code": "print(\"Hello World\")",
+          "expected_input": "",
+          "expected_output": "Hello World",
+          "explanation": "print() 把引号里的文字原样输出到屏幕上"
+        },
+        {
+          "title": "示例 2：打印中文",
+          "code": "print(\"你好，Python！\")",
+          "expected_input": "",
+          "expected_output": "你好，Python！",
+          "explanation": "Python 完全支持中文，引号里可以放任何语言的文字"
+        },
+        {
+          "title": "示例 3：单引号和双引号效果一样",
+          "code": "print('我也可以用单引号')",
+          "expected_input": "",
+          "expected_output": "我也可以用单引号",
+          "explanation": "单引号和双引号在 Python 中没有区别，选一种自己喜欢的用即可"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ex-1-1-1",
+          "type": "code",
+          "title": "练习 1：打印一句话",
+          "description": "请用 print() 输出：Python 很有趣",
+          "answer": "print(\"Python 很有趣\")",
+          "judge_mode": "exact",
+          "test_cases": [
+            {
+              "input": "",
+              "expected_output": "Python 很有趣"
+            }
+          ]
+        },
+        {
+          "id": "ex-1-1-2",
+          "type": "code",
+          "title": "练习 2：介绍自己",
+          "description": "请用 print() 输出：我是大学生",
+          "answer": "print(\"我是大学生\")",
+          "judge_mode": "exact",
+          "test_cases": [
+            {
+              "input": "",
+              "expected_output": "我是大学生"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1-2",
+      "title": "print 的多种用法",
+      "order": 2,
+      "concept": "print() 多参数",
+      "explanation": "<p><code>print()</code> 可以一次输出<strong>多个内容</strong>，用<strong>英文逗号</strong>隔开。每个逗号处会自动加一个<strong>空格</strong>。</p><p>还有两个实用的参数：</p><ul><li><strong>sep</strong>：指定多个内容之间的分隔符（默认是空格）</li><li><strong>end</strong>：指定输出结束后的字符（默认是换行 <code>\\n</code>）</li></ul>",
+      "syntax_template": "print(内容1, 内容2, ..., sep=\"分隔符\", end=\"结束符\")",
+      "key_points": [
+        "用<strong>逗号</strong>分隔多个要输出的内容",
+        "逗号处自动加<strong>空格</strong>（可用 sep 修改）",
+        "每次 print 结束后自动<strong>换行</strong>（可用 end 修改）",
+        "这些参数名字必需写完整，sep= 和 end= 是固定写法"
+      ],
+      "examples": [
+        {
+          "title": "示例 1：一次输出多个内容",
+          "code": "print(\"姓名\", \"年龄\", \"专业\")\nprint(\"小明\", 20, \"计算机\")",
+          "expected_input": "",
+          "expected_output": "姓名 年龄 专业\n小明 20 计算机",
+          "explanation": "每个逗号处自动添加了一个空格"
+        },
+        {
+          "title": "示例 2：用 sep 自定义分隔符",
+          "code": "print(\"2024\", \"01\", \"15\", sep=\"-\")",
+          "expected_input": "",
+          "expected_output": "2024-01-15",
+          "explanation": "sep=\"-\" 把默认的空格替换成了短横线"
+        },
+        {
+          "title": "示例 3：用 end 取消换行",
+          "code": "print(\"第一句\", end=\"...\")\nprint(\"第二句\")",
+          "expected_input": "",
+          "expected_output": "第一句...第二句",
+          "explanation": "end=\"...\" 表示输出后加三个点而不是换行，所以下一句紧跟上来了"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ex-1-2-1",
+          "type": "code",
+          "title": "练习 1：多个内容拼接",
+          "description": "用 print() 一次输出：苹果 香蕉 橘子（中间用空格隔开）",
+          "answer": "print(\"苹果\", \"香蕉\", \"橘子\")",
+          "judge_mode": "exact",
+          "test_cases": [
+            {
+              "input": "",
+              "expected_output": "苹果 香蕉 橘子"
+            }
+          ]
+        },
+        {
+          "id": "ex-1-2-2",
+          "type": "code",
+          "title": "练习 2：自定义分隔符",
+          "description": "用 print() 输出：2025/06/01（用 / 作为日期分隔符）",
+          "answer": "print(\"2025\", \"06\", \"01\", sep=\"/\")",
+          "judge_mode": "exact",
+          "test_cases": [
+            {
+              "input": "",
+              "expected_output": "2025/06/01"
+            }
+          ]
+        },
+        {
+          "id": "ex-1-2-3",
+          "type": "code",
+          "title": "练习 3：取消换行",
+          "description": "用两个 print() 分别输出\"你好\"和\"世界\"，但要让它们显示在同一行（中间用空格隔开）",
+          "answer": "print(\"你好\", end=\" \")\nprint(\"世界\")",
+          "judge_mode": "exact",
+          "test_cases": [
+            {
+              "input": "",
+              "expected_output": "你好 世界"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1-3",
+      "title": "转义字符",
+      "order": 3,
+      "concept": "转义字符",
+      "explanation": "<p>有些特殊字符无法直接打出来，比如<strong>换行</strong>、<strong>制表符（Tab）</strong>、<strong>引号本身</strong>。</p><p>这时需要用<strong>转义字符</strong>——在特定字母前面加一个<strong>反斜杠 <code>\\</code></strong>。</p><ul><li><code>\\n</code> —— 换行</li><li><code>\\t</code> —— Tab（制表符，相当于按一次 Tab 键）</li><li><code>\\\\</code> —— 一个反斜杠本身</li><li><code>\\'</code> —— 单引号</li><li><code>\\\"</code> —— 双引号</li></ul>",
+      "syntax_template": "print(\"第一行\\n第二行\")",
+      "key_points": [
+        "转义字符以 <code>\\</code> 开头",
+        "<code>\\n</code> 不是两个字符，是一个\"换行\"字符",
+        "在字符串内部打引号要加反斜杠：<code>\\\"</code>",
+        "反斜杠必须输入反斜杠本身：<code>\\\\</code>"
+      ],
+      "examples": [
+        {
+          "title": "示例 1：换行 \\n",
+          "code": "print(\"第一行\\n第二行\\n第三行\")",
+          "expected_input": "",
+          "expected_output": "第一行\n第二行\n第三行",
+          "explanation": "一个 \\n 就是一个换行，输出变成三行"
+        },
+        {
+          "title": "示例 2：Tab 对齐",
+          "code": "print(\"姓名\\t年龄\\t专业\")\nprint(\"小明\\t20\\t计算机\")",
+          "expected_input": "",
+          "expected_output": "姓名\t年龄\t专业\n小明\t20\t计算机",
+          "explanation": "\\t 相当于 Tab 键，让内容对齐"
+        },
+        {
+          "title": "示例 3：在字符串中打引号",
+          "code": "print(\"他说：\\\"Python 很简单！\\\"\")",
+          "expected_input": "",
+          "expected_output": "他说：\"Python 很简单！\"",
+          "explanation": "外面用双引号，里面的双引号就要加反斜杠转义"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ex-1-3-1",
+          "type": "code",
+          "title": "练习 1：多行输出",
+          "description": "用一行 print() 输出以下三行内容（用 \\n 换行）：\n学号：2024001\n姓名：小明\n专业：计算机",
+          "answer": "print(\"学号：2024001\\n姓名：小明\\n专业：计算机\")",
+          "judge_mode": "exact",
+          "test_cases": [
+            {
+              "input": "",
+              "expected_output": "学号：2024001\n姓名：小明\n专业：计算机"
+            }
+          ]
+        },
+        {
+          "id": "ex-1-3-2",
+          "type": "code",
+          "title": "练习 2：对齐输出",
+          "description": "用一行 print() 输出：语文 85 数学 92 英语 78（用 \\t 分隔每列）",
+          "answer": "print(\"语文\\t85\\t数学\\t92\\t英语\\t78\")",
+          "judge_mode": "exact",
+          "test_cases": [
+            {
+              "input": "",
+              "expected_output": "语文\t85\t数学\t92\t英语\t78"
+            }
+          ]
+        },
+        {
+          "id": "ex-1-3-3",
+          "type": "code",
+          "title": "练习 3：输出引号",
+          "description": "用 print() 输出：老师说：\"多写代码才能进步\"。提示：外面的引号用单引号，里面的引号用双引号",
+          "answer": "print('老师说：\"多写代码才能进步\"')",
+          "judge_mode": "exact",
+          "test_cases": [
+            {
+              "input": "",
+              "expected_output": "老师说：\"多写代码才能进步\""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "merge_exercises": []
+}

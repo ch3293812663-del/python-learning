@@ -1,0 +1,232 @@
+{
+  "stage_id": 3,
+  "stage_title": "用户输入 input",
+  "lessons": [
+    {
+      "id": "3-1",
+      "title": "获取用户输入",
+      "order": 1,
+      "concept": "input() 函数",
+      "explanation": "<p><code>input()</code> 函数用来<strong>从键盘获取用户输入</strong>的数据。</p><p>程序执行到 input() 时会<strong>暂停等待</strong>，直到用户输入内容并按<strong>回车键</strong>。用户输入的内容会作为<strong>字符串 str</strong>返回。</p><p>括号里可以写一段<strong>提示语</strong>，告诉用户该输入什么。</p><p><strong>最重要的规则</strong>：input() 的返回值<strong>永远是字符串类型</strong>！即使用户输入了 123，它也是字符串 \"123\"，不是整数。</p>",
+      "syntax_template": "变量 = input(\"提示语\")",
+      "key_points": [
+        "input() 会让程序<strong>暂停</strong>，等待用户输入",
+        "返回值<strong>永远是 str 类型</strong>，不管输入的是什么",
+        "括号里可以写<strong>提示语</strong>（字符串）",
+        "用户输入的内容被存到变量中，可以用 print 输出"
+      ],
+      "examples": [
+        {
+          "title": "示例 1：询问名字",
+          "code": "name = input(\"请输入你的名字：\")\nprint(\"你好，\" + name + \"！\")",
+          "expected_input": "小明",
+          "expected_output": "请输入你的名字：小明\n你好，小明！",
+          "explanation": "input() 先打印提示语，等待输入，然后把输入内容存到 name 变量中"
+        },
+        {
+          "title": "示例 2：input 返回的是字符串",
+          "code": "num = input(\"请输入一个数字：\")\nprint(\"你输入的是:\", num)\nprint(\"类型是:\", type(num))",
+          "expected_input": "123",
+          "expected_output": "请输入一个数字：123\n你输入的是: 123\n类型是: <class 'str'>",
+          "explanation": "即使用户输入了 123，type() 显示的也是 str，不是 int"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ex-3-1-1",
+          "type": "code",
+          "title": "练习 1：问候用户",
+          "description": "写一个程序：用 input() 询问用户的名字（提示语写\"请输入你的名字：\"），接收到名字后，打印\"你好，XXX！欢迎学习 Python\"（XXX 是用户输入的名字）。",
+          "answer": "name = input(\"请输入你的名字：\")\nprint(\"你好，\" + name + \"！欢迎学习 Python\")",
+          "judge_mode": "exact",
+          "test_cases": [
+            {
+              "input": "小明",
+              "expected_output": "请输入你的名字：小明\n你好，小明！欢迎学习 Python"
+            },
+            {
+              "input": "小红",
+              "expected_output": "请输入你的名字：小红\n你好，小红！欢迎学习 Python"
+            }
+          ]
+        },
+        {
+          "id": "ex-3-1-2",
+          "type": "code",
+          "title": "练习 2：收集信息",
+          "description": "写一个程序：用两个 input() 分别获取城市和学校（提示语分别写\"城市：\"和\"学校：\"），然后打印\"我在XX的XX上学\"。",
+          "answer": "city = input(\"城市：\")\nschool = input(\"学校：\")\nprint(\"我在\" + city + \"的\" + school + \"上学\")",
+          "judge_mode": "exact",
+          "test_cases": [
+            {
+              "input": "北京\n清华大学",
+              "expected_output": "城市：北京\n学校：清华大学\n我在北京的清华大学上学"
+            },
+            {
+              "input": "上海\n复旦大学",
+              "expected_output": "城市：上海\n学校：复旦大学\n我在上海的复旦大学上学"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3-2",
+      "title": "类型转换",
+      "order": 2,
+      "concept": "int() float() str()",
+      "explanation": "<p>input() 返回的永远是字符串。如果想对用户输入的数字做<strong>数学运算</strong>，必须先<strong>转换类型</strong>。</p><ul><li><code>int(x)</code> —— 把 x 转成整数</li><li><code>float(x)</code> —— 把 x 转成浮点数</li><li><code>str(x)</code> —— 把 x 转成字符串</li></ul><p>注意：你不能把 \"abc\" 转成 int，因为它根本不是数字。</p>",
+      "syntax_template": "num = int(input(\"请输入数字：\"))  # 输入后立即转整数",
+      "key_points": [
+        "input() 返回的是字符串，做数学运算前要转成数字",
+        "用 <code>int()</code> 转整数，<code>float()</code> 转浮点数",
+        "不是所有字符串都能转数字，\"abc\" 转 int 会报错"
+      ],
+      "examples": [
+        {
+          "title": "示例 1：输入并转整数",
+          "code": "age = int(input(\"年龄：\"))\nprint(\"明年你\", age + 1, \"岁\")",
+          "expected_input": "19",
+          "expected_output": "年龄：19\n明年你 20 岁",
+          "explanation": "int(input(...)) 一步到位：获取输入 → 转整数 → 存变量"
+        },
+        {
+          "title": "示例 2：温度转换",
+          "code": "c = int(input(\"摄氏度：\"))\nf = c * 9 / 5 + 32\nprint(\"华氏度:\", f)",
+          "expected_input": "0",
+          "expected_output": "摄氏度：0\n华氏度: 32.0",
+          "explanation": "输入 → 转整数 → 套公式 → 输出"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ex-3-2-1",
+          "type": "code",
+          "title": "练习 1：年龄计算",
+          "description": "用 input() 获取用户年龄（提示语\"年龄：\"），用 int() 转换后，打印该用户 10 年后的年龄。",
+          "answer": "age = int(input(\"年龄：\"))\nprint(age + 10)",
+          "judge_mode": "exact",
+          "test_cases": [
+            {
+              "input": "20",
+              "expected_output": "年龄：20\n30"
+            },
+            {
+              "input": "15",
+              "expected_output": "年龄：15\n25"
+            }
+          ]
+        },
+        {
+          "id": "ex-3-2-2",
+          "type": "code",
+          "title": "练习 2：温度转换",
+          "description": "用户输入一个摄氏温度（提示语\"摄氏度：\"），转成华氏温度并输出。公式：华氏度 = 摄氏度 × 9 / 5 + 32",
+          "answer": "c = int(input(\"摄氏度：\"))\nf = c * 9 / 5 + 32\nprint(f)",
+          "judge_mode": "exact",
+          "test_cases": [
+            {
+              "input": "0",
+              "expected_output": "摄氏度：0\n32.0"
+            },
+            {
+              "input": "100",
+              "expected_output": "摄氏度：100\n212.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3-3",
+      "title": "input + 变量 + print 综合",
+      "order": 3,
+      "concept": "综合应用",
+      "explanation": "<p>前面学的 input、变量、print 可以组合起来，做出一个<strong>完整的交互式小程序</strong>。</p><p>典型流程：</p><ol><li>用 input() 获取用户数据</li><li>把数据存到变量中</li><li>处理数据（计算、拼接等）</li><li>用 print() 输出结果</li></ol><p>这就是程序最基本的结构——<strong>输入 → 处理 → 输出</strong>。</p>",
+      "syntax_template": "# 输入\nname = input(\"姓名：\")\nage = int(input(\"年龄：\"))\n\n# 处理\nbirth_year = 2025 - age\n\n# 输出\nprint(name, \"出生在\", birth_year, \"年\")",
+      "key_points": [
+        "<strong>输入 → 处理 → 输出</strong> 是程序的基本结构",
+        "把复杂任务拆成小步骤，一步一步来",
+        "变量名要起得有含义，方便自己理解代码"
+      ],
+      "examples": [
+        {
+          "title": "示例 1：简易加法器",
+          "code": "a = int(input(\"第一个数：\"))\nb = int(input(\"第二个数：\"))\nprint(a, \"+\", b, \"=\", a + b)",
+          "expected_input": "15\n27",
+          "expected_output": "第一个数：15\n第二个数：27\n15 + 27 = 42",
+          "explanation": "获取两个数 → 计算和 → 输出结果，典型的输入→处理→输出"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ex-3-3-1",
+          "type": "code",
+          "title": "练习 1：两数相乘",
+          "description": "让用户输入两个整数（提示语分别写\"第一个数：\"和\"第二个数：\"），输出两数之积。",
+          "answer": "a = int(input(\"第一个数：\"))\nb = int(input(\"第二个数：\"))\nprint(a * b)",
+          "judge_mode": "exact",
+          "test_cases": [
+            {
+              "input": "6\n7",
+              "expected_output": "第一个数：6\n第二个数：7\n42"
+            },
+            {
+              "input": "8\n9",
+              "expected_output": "第一个数：8\n第二个数：9\n72"
+            }
+          ]
+        },
+        {
+          "id": "ex-3-3-2",
+          "type": "code",
+          "title": "练习 2：自我介绍生成器",
+          "description": "让用户依次输入姓名、年龄、爱好（提示语分别写\"姓名：\"、\"年龄：\"、\"爱好：\"），然后打印一句完整的话：\"我叫XXX，今年XX岁，喜欢XXX\"",
+          "answer": "name = input(\"姓名：\")\nage = input(\"年龄：\")\nhobby = input(\"爱好：\")\nprint(\"我叫\" + name + \"，今年\" + age + \"岁，喜欢\" + hobby)",
+          "judge_mode": "exact",
+          "test_cases": [
+            {
+              "input": "小明\n20\n编程",
+              "expected_output": "姓名：小明\n年龄：20\n爱好：编程\n我叫小明，今年20岁，喜欢编程"
+            },
+            {
+              "input": "小红\n22\n画画",
+              "expected_output": "姓名：小红\n年龄：22\n爱好：画画\n我叫小红，今年22岁，喜欢画画"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "merge_exercises": [
+    {
+      "id": "merge-3",
+      "title": "综合练习：个人信息卡片",
+      "trigger_after_lessons": [
+        "3-1",
+        "3-2",
+        "3-3"
+      ],
+      "description": "综合运用 input、变量、类型转换、print，制作一个完整的交互式程序",
+      "exercises": [
+        {
+          "id": "merge-3-1",
+          "title": "个人信息卡片生成器",
+          "description": "依次询问用户姓名、年龄、身高、体重（提示语分别为\"姓名：\"、\"年龄：\"、\"身高（米）：\"、\"体重（公斤）：\"），然后输出个人信息卡片并计算 BMI。\nBMI = 体重 / (身高 × 身高)",
+          "answer": "name = input(\"姓名：\")\nage = int(input(\"年龄：\"))\nheight = float(input(\"身高（米）：\"))\nweight = float(input(\"体重（公斤）：\"))\nbmi = weight / (height * height)\nprint(\"=== 个人信息卡 ===\")\nprint(\"姓名:\", name)\nprint(\"年龄:\", age)\nprint(\"身高:\", height, \"米\")\nprint(\"体重:\", weight, \"公斤\")\nprint(\"BMI:\", round(bmi, 2))",
+          "judge_mode": "exact",
+          "test_cases": [
+            {
+              "input": "小明\n20\n1.75\n68.5",
+              "expected_output": "姓名：小明\n年龄：20\n身高（米）：1.75\n体重（公斤）：68.5\n=== 个人信息卡 ===\n姓名: 小明\n年龄: 20\n身高: 1.75 米\n体重: 68.5 公斤\nBMI: 22.37"
+            },
+            {
+              "input": "小红\n22\n1.65\n55",
+              "expected_output": "姓名：小红\n年龄：22\n身高（米）：1.65\n体重（公斤）：55\n=== 个人信息卡 ===\n姓名: 小红\n年龄: 22\n身高: 1.65 米\n体重: 55.0 公斤\nBMI: 20.2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

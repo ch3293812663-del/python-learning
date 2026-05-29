@@ -1,0 +1,323 @@
+{% extends "base.html" %}
+{% block title %}{{ lesson.title }} — Python 语法学习{% endblock %}
+
+{% block head %}{% endblock %}
+
+{% block content %}
+<!-- 左侧目录 -->
+<aside class="sidebar">
+    <h3>📚 学习目录</h3>
+    {% for stage in stages %}
+    <div class="sidebar-stage">
+        <div class="sidebar-stage-title {% if stage.id == stage_data.stage_id %}active{% endif %}">
+            Stage {{ stage.id }}
+        </div>
+        {% for l in stage.lessons %}
+        {% set lstatus = progress.get(l.id, 'locked') %}
+        <a href="/lesson/{{ l.id }}"
+           class="sidebar-lesson {% if l.id == lesson.id %}current{% endif %}
+                  {% if lstatus == 'completed' %}done{% elif lstatus == 'locked' %}lock{% endif %}">
+            {% if lstatus == 'completed' %}✅
+            {% elif lstatus == 'locked' %}🔒
+            {% else %}○
+            {% endif %}
+            {{ l.title }}
+        </a>
+        {% endfor %}
+    </div>
+    {% endfor %}
+</aside>
+
+<!-- 中间课程内容 -->
+<main class="content-area">
+    <div class="lesson-header">
+        <span class="stage-badge">Stage {{ stage_data.stage_id }}</span>
+        <h2>{{ lesson.title }}</h2>
+    </div>
+
+    <div class="concept-box">
+        <h4>📖 概念讲解</h4>
+        <div class="explanation">{{ lesson.explanation | safe }}</div>
+
+        {% if lesson.syntax_template %}
+        <div class="syntax-template">
+            <strong>语法格式：</strong>
+            <code>{{ lesson.syntax_template }}</code>
+        </div>
+        {% endif %}
+
+        {% if lesson.key_points %}
+        <div class="key-points">
+            <strong>重点记住：</strong>
+            <ul>
+                {% for point in lesson.key_points %}
+                <li>{{ point | safe }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+    </div>
+
+    {% if lesson.examples %}
+    <div class="examples-section">
+        <h4>💡 示例演示</h4>
+        {% for example in lesson.examples %}
+        <div class="example-card">
+            <div class="example-title">{{ example.title }}</div>
+            <pre class="code-block">{{ example.code }}</pre>
+            {% if example.expected_input %}
+            <div class="example-io">
+                <span class="io-label">输入：</span>{{ example.expected_input }}
+            </div>
+            {% endif %}
+            <div class="example-io">
+                <span class="io-label">输出：</span>{{ example.expected_output }}
+            </div>
+            <div class="example-explain">{{ example.explanation }}</div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if available_merges %}
+    <div class="merge-section-content">
+        <h4>🧩 合并练习（已解锁）</h4>
+        {% for me in available_merges %}
+        <div class="merge-card">
+            <h5>{{ me.title }}</h5>
+            <p>{{ me.description }}</p>
+            {% for mex in me.exercises %}
+            <div class="merge-exercise" data-exercise-id="{{ mex.id }}" data-type="merge" data-answer="{{ mex.answer | e }}">
+                <strong>{{ mex.title }}</strong>
+                <p>{{ mex.description }}</p>
+                {% if mex.hint %}
+                <p class="hint">💬 提示：{{ mex.hint }}</p>
+                {% endif %}
+                <button class="btn-run" onclick="switchToMergeExercise('{{ mex.id }}', '{{ mex.title }}')">
+                    去做这道题 ▶
+                </button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</main>
+
+<!-- 右侧代码练习区 -->
+<aside class="practice-area" id="practiceArea">
+    <div id="exerciseSelector">
+        <h4>💻 动手练习</h4>
+        <p class="practice-intro">选择一个练习题开始写代码：</p>
+        {% for ex in lesson.exercises %}
+        <button class="exercise-btn" onclick="loadExercise('{{ ex.id }}', {{ loop.index0 }})">
+            {{ ex.title }}
+        </button>
+        {% endfor %}
+    </div>
+
+    <div id="exercisePanel" style="display:none;">
+        <div class="exercise-header">
+            <h4 id="exerciseTitle">练习</h4>
+            <button class="btn-back" onclick="backToSelector()">← 换一题</button>
+        </div>
+        <p id="exerciseDesc" class="exercise-desc"></p>
+        <p id="exerciseHint" class="hint"></p>
+
+        <div class="editor-container">
+            <textarea id="codeEditor" class="code-textarea" placeholder="# 在此写你的 Python 代码" rows="10"></textarea>
+        </div>
+
+        <div class="action-row">
+            <button class="btn-run-main" id="btnRun" onclick="runCode()">▶ 运行代码</button>
+            <button class="btn-hint" id="btnShowAnswer" onclick="showAnswer()">💡 查看答案</button>
+            <span class="shortcut-hint">Ctrl+Enter</span>
+        </div>
+
+        <div class="answer-panel" id="answerPanel" style="display:none;">
+            <div class="answer-header">
+                <span>📝 参考答案</span>
+                <button class="btn-close-answer" onclick="hideAnswer()">✕ 收起</button>
+            </div>
+            <pre class="answer-content" id="answerContent"></pre>
+        </div>
+
+        <div class="output-panel" id="outputPanel" style="display:none;">
+            <div class="output-header">
+                <span>📤 输出结果</span>
+            </div>
+            <pre class="output-content" id="outputContent"></pre>
+        </div>
+
+        <div class="result-banner" id="resultBanner" style="display:none;"></div>
+
+        <div class="next-section" id="nextSection" style="display:none;">
+            <div class="all-passed">
+                🎉 恭喜！本课所有练习题已通过！
+            </div>
+            {% set parts = lesson.id.split('-') %}
+            {% set next_stage = parts[0] | int %}
+            {% set next_lesson = parts[1] | int + 1 %}
+            <a href="/lesson/{{ next_stage }}-{{ next_lesson }}" class="btn-next">进入下一课 →</a>
+        </div>
+    </div>
+</aside>
+
+<!-- 所有 JS 内联，杜绝缓存问题 -->
+<script>
+window.LESSON_DATA = {
+    exercises: {{ lesson.exercises | tojson }},
+    lessonId: "{{ lesson.id }}",
+    stageId: {{ stage_data.stage_id }}
+};
+
+var currentExerciseId = null;
+var currentExerciseType = "lesson";
+var completedExercises = new Set();
+var currentExerciseAnswer = "";
+
+function getCode() {
+    var ta = document.getElementById("codeEditor");
+    return ta ? ta.value : "";
+}
+function setCode(text) {
+    var ta = document.getElementById("codeEditor");
+    if (ta) ta.value = text;
+}
+
+function loadExercise(exerciseId, index) {
+    var ex = window.LESSON_DATA.exercises[index];
+    if (!ex) return;
+    currentExerciseId = exerciseId;
+    currentExerciseType = "lesson";
+    document.getElementById("exerciseSelector").style.display = "none";
+    document.getElementById("exercisePanel").style.display = "block";
+    document.getElementById("exerciseTitle").textContent = ex.title;
+    document.getElementById("exerciseDesc").textContent = ex.description;
+    var hintEl = document.getElementById("exerciseHint");
+    if (ex.hint) { hintEl.style.display = "block"; hintEl.textContent = "提示：" + ex.hint; }
+    else { hintEl.style.display = "none"; }
+    document.getElementById("outputPanel").style.display = "none";
+    document.getElementById("resultBanner").style.display = "none";
+    document.getElementById("resultBanner").className = "result-banner";
+    document.getElementById("answerPanel").style.display = "none";
+    document.getElementById("btnShowAnswer").style.display = "inline-block";
+    document.getElementById("nextSection").style.display = "none";
+    currentExerciseAnswer = ex.answer || "";
+    setCode("");
+}
+
+function switchToMergeExercise(mergeId, title) {
+    currentExerciseId = mergeId;
+    currentExerciseType = "merge";
+    document.getElementById("exerciseSelector").style.display = "none";
+    document.getElementById("exercisePanel").style.display = "block";
+    document.getElementById("exerciseTitle").textContent = "🧩 " + title;
+    var mergeCards = document.querySelectorAll(".merge-exercise");
+    var desc = "";
+    for (var i = 0; i < mergeCards.length; i++) {
+        if (mergeCards[i].dataset.exerciseId === mergeId) {
+            var pEls = mergeCards[i].querySelectorAll("p");
+            if (pEls.length > 0) desc = pEls[0].textContent;
+            currentExerciseAnswer = mergeCards[i].dataset.answer || "";
+            break;
+        }
+    }
+    document.getElementById("exerciseDesc").textContent = desc;
+    document.getElementById("exerciseHint").style.display = "none";
+    document.getElementById("outputPanel").style.display = "none";
+    document.getElementById("resultBanner").style.display = "none";
+    document.getElementById("resultBanner").className = "result-banner";
+    document.getElementById("answerPanel").style.display = "none";
+    document.getElementById("btnShowAnswer").style.display = "inline-block";
+    document.getElementById("nextSection").style.display = "none";
+    setCode("");
+}
+
+function backToSelector() {
+    document.getElementById("exerciseSelector").style.display = "block";
+    document.getElementById("exercisePanel").style.display = "none";
+    currentExerciseId = null;
+    checkAllDone();
+}
+
+function runCode() {
+    var code = getCode();
+    if (!code.trim()) return;
+    var btnRun = document.getElementById("btnRun");
+    btnRun.disabled = true;
+    btnRun.textContent = "执行中...";
+
+    fetch("/api/execute", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code: code, exercise_id: currentExerciseId, type: currentExerciseType })
+    })
+    .then(function(resp) { return resp.json(); })
+    .then(function(result) {
+        // 兼容两种响应格式: overall_output 和 output
+        var outText = result.overall_output || result.output || result.error || "(无输出)";
+        document.getElementById("outputPanel").style.display = "block";
+        document.getElementById("outputContent").textContent = outText;
+
+        var banner = document.getElementById("resultBanner");
+        banner.style.display = "block";
+        if (result.passed) {
+            banner.className = "result-banner success";
+            banner.innerHTML = "✅ 正确！全部测试用例通过。";
+            if (currentExerciseType === "lesson") completedExercises.add(currentExerciseId);
+        } else {
+            banner.className = "result-banner fail";
+            var msg = "❌ 未通过。";
+            if (result.error) msg += "<br>错误信息：" + result.error;
+            else if (result.results) {
+                for (var i = 0; i < result.results.length; i++) {
+                    var r = result.results[i];
+                    if (!r.passed) {
+                        msg += "<br>测试用例 " + r.case + "：你的输出 <code>" + (r.output||"") + "</code>，期待 <code>" + (r.expected||"") + "</code>";
+                    }
+                }
+            }
+            banner.innerHTML = msg;
+        }
+        checkAllDone();
+    })
+    .catch(function(err) {
+        var banner = document.getElementById("resultBanner");
+        banner.style.display = "block";
+        banner.className = "result-banner fail";
+        banner.textContent = "请求失败：" + err.message;
+    })
+    .finally(function() {
+        btnRun.disabled = false;
+        btnRun.textContent = "▶ 运行代码";
+    });
+}
+
+function checkAllDone() {
+    var allDone = window.LESSON_DATA.exercises.every(function(ex) { return completedExercises.has(ex.id); });
+    if (allDone) document.getElementById("nextSection").style.display = "block";
+}
+
+function showAnswer() {
+    document.getElementById("answerPanel").style.display = "block";
+    document.getElementById("answerContent").textContent = currentExerciseAnswer;
+    document.getElementById("btnShowAnswer").style.display = "none";
+}
+function hideAnswer() {
+    document.getElementById("answerPanel").style.display = "none";
+    document.getElementById("btnShowAnswer").style.display = "inline-block";
+}
+
+document.addEventListener("keydown", function(e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); runCode(); }
+    if (e.key === "Tab" && document.activeElement && document.activeElement.id === "codeEditor") {
+        e.preventDefault();
+        var ta = document.getElementById("codeEditor");
+        var start = ta.selectionStart, end = ta.selectionEnd;
+        ta.value = ta.value.substring(0, start) + "    " + ta.value.substring(end);
+        ta.selectionStart = ta.selectionEnd = start + 4;
+    }
+});
+</script>
+{% endblock %}

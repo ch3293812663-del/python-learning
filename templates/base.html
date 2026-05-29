@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Python 语法学习工具{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=3">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <nav class="topbar">
+        <a href="/" class="logo">🐍 Python 语法学习</a>
+        <div class="topbar-right">
+            <span class="progress-badge">进度: <strong>{{ completed }}/{{ total }}</strong></span>
+            {% if admin %}
+            <a href="/logout" class="admin-link" title="管理员 chan">👤 退出</a>
+            {% else %}
+            <a href="/login" class="admin-link admin-dim">🔒 管理</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="main-container">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,173 @@
+{
+  "stage_id": 7,
+  "stage_title": "for 循环",
+  "lessons": [
+    {
+      "id": "7-1",
+      "title": "for + range() 基础",
+      "order": 1,
+      "concept": "for 循环",
+      "explanation": "<p><code>for</code> 循环用来<strong>遍历一系列数据</strong>，配合 <code>range()</code> 可以轻松生成数列。</p><ul><li><code>range(n)</code> → 生成 0, 1, 2, ..., n-1（共 n 个数）</li><li><code>range(start, stop)</code> → 从 start 到 stop-1</li><li><code>range(start, stop, step)</code> → 每 step 步取一个</li></ul><p>和 while 不同，for 循环不需要自己维护计数器——<strong>range 自动管理</strong>，更安全也更简洁。</p>",
+      "syntax_template": "for 变量 in range(次数):\n    重复执行的代码\n\n# range 的三种用法\nrange(5)          # 0,1,2,3,4\nrange(2, 6)       # 2,3,4,5\nrange(1, 10, 2)   # 1,3,5,7,9",
+      "key_points": [
+        "for 循环主要用于<strong>已知循环次数</strong>的场景",
+        "<code>range(n)</code> 不包含 n，是 <strong>0 到 n-1</strong>",
+        "不需要手动 +=1，不会写出死循环",
+        "能用 for 解决的就优先用 for，比 while 更安全"
+      ],
+      "examples": [
+        {
+          "title": "示例 1：打印 0 到 4",
+          "code": "for i in range(5):\n    print(i)",
+          "expected_input": "",
+          "expected_output": "0\n1\n2\n3\n4",
+          "explanation": "range(5) 依次产生 0,1,2,3,4。注意不包含 5"
+        },
+        {
+          "title": "示例 2：指定起始和结束",
+          "code": "for i in range(3, 8):\n    print(i)",
+          "expected_input": "",
+          "expected_output": "3\n4\n5\n6\n7",
+          "explanation": "从 3 开始，到 8 之前停止（不含 8）"
+        },
+        {
+          "title": "示例 3：带步长的 range",
+          "code": "for i in range(0, 20, 3):\n    print(i)",
+          "expected_input": "",
+          "expected_output": "0\n3\n6\n9\n12\n15\n18",
+          "explanation": "步长为 3，每隔 3 个数取一个"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ex-7-1-1",
+          "type": "code",
+          "title": "练习 1：打印 1 到 10",
+          "description": "用 for 循环和 range 打印数字 1 到 10，每个一行。",
+          "answer": "for i in range(1, 11):\n    print(i)",
+          "judge_mode": "exact",
+          "test_cases": [{"input": "", "expected_output": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10"}]
+        },
+        {
+          "id": "ex-7-1-2",
+          "type": "code",
+          "title": "练习 2：步长为 2",
+          "description": "用 for 循环输出 0 到 20 之间所有的偶数（含 0 和 20）。",
+          "answer": "for i in range(0, 21, 2):\n    print(i)",
+          "judge_mode": "exact",
+          "test_cases": [{"input": "", "expected_output": "0\n2\n4\n6\n8\n10\n12\n14\n16\n18\n20"}]
+        },
+        {
+          "id": "ex-7-1-3",
+          "type": "code",
+          "title": "练习 3：用 for 求和",
+          "description": "用 for 循环计算 1+2+3+...+100 的和并输出。",
+          "answer": "total = 0\nfor i in range(1, 101):\n    total += i\nprint(total)",
+          "judge_mode": "exact",
+          "test_cases": [{"input": "", "expected_output": "5050"}]
+        }
+      ]
+    },
+    {
+      "id": "7-2",
+      "title": "for 遍历字符串",
+      "order": 2,
+      "concept": "遍历字符串",
+      "explanation": "<p>for 循环不仅能用 range 遍历数字，还能<strong>直接遍历字符串</strong>，每次取一个字符。</p><p>这在处理文本时非常有用——逐字检查、统计字符、过滤文字等。</p>",
+      "syntax_template": "for 字符变量 in \"字符串\":\n    print(字符变量)",
+      "key_points": [
+        "字符串可以直接放在 for 后面遍历",
+        "每次循环取<strong>一个字符</strong>（含中文、标点、空格）",
+        "配合 if 可以在遍历时做统计或过滤",
+        "也可以用 in 判断某个字符是否在字符串中"
+      ],
+      "examples": [
+        {
+          "title": "示例 1：逐字输出",
+          "code": "word = \"Python\"\nfor ch in word:\n    print(ch)",
+          "expected_input": "",
+          "expected_output": "P\ny\nt\nh\no\nn",
+          "explanation": "for 依次取出每个字符，一行一个"
+        },
+        {
+          "title": "示例 2：统计元音字母",
+          "code": "text = \"Hello World\"\ncount = 0\nfor ch in text:\n    if ch in \"aeiouAEIOU\":\n        count += 1\nprint(\"元音字母数:\", count)",
+          "expected_input": "",
+          "expected_output": "元音字母数: 3",
+          "explanation": "遍历每个字符，用 if 判断是否为元音，是就计数"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ex-7-2-1",
+          "type": "code",
+          "title": "练习 1：逐字输出",
+          "description": "用 for 循环遍历字符串\"你好世界\"，逐字打印每个字符，一行一个。",
+          "answer": "for ch in \"你好世界\":\n    print(ch)",
+          "judge_mode": "exact",
+          "test_cases": [{"input": "", "expected_output": "你\n好\n世\n界"}]
+        },
+        {
+          "id": "ex-7-2-2",
+          "type": "code",
+          "title": "练习 2：统计字符",
+          "description": "统计字符串\"abracadabra\"中字母 a 出现的次数，输出这个数字。",
+          "answer": "s = \"abracadabra\"\ncount = 0\nfor ch in s:\n    if ch == \"a\":\n        count += 1\nprint(count)",
+          "judge_mode": "exact",
+          "test_cases": [{"input": "", "expected_output": "5"}]
+        }
+      ]
+    },
+    {
+      "id": "7-3",
+      "title": "for 嵌套循环",
+      "order": 3,
+      "concept": "嵌套 for",
+      "explanation": "<p>一个 for 里面再放一个 for，就是<strong>嵌套循环</strong>。外层循环每执行一轮，内层循环会把<strong>所有轮次全部跑完</strong>，然后外层再进入下一轮。</p><p>最经典的例子就是<strong>九九乘法表</strong>。</p>",
+      "syntax_template": "for i in range(1, 10):         # 外层：控制行\n    for j in range(1, i+1):     # 内层：控制列\n        print(f\"{j}×{i}={i*j}\", end=\" \")\n    print()  # 每行结束换行",
+      "key_points": [
+        "外层循环控制行，内层循环控制列",
+        "内层循环会<strong>完整执行</strong>每一轮",
+        "内层的缩进比外层<strong>多一级</strong>",
+        "内外层的变量名不要相同（通常用 i 和 j）"
+      ],
+      "examples": [
+        {
+          "title": "示例 1：打印矩形星号",
+          "code": "for i in range(3):\n    for j in range(5):\n        print(\"*\", end=\"\")\n    print()",
+          "expected_input": "",
+          "expected_output": "*****\n*****\n*****",
+          "explanation": "外层 3 行，内层每行打 5 个星，然后用 end=\"\" 不换行"
+        },
+        {
+          "title": "示例 2：乘法口诀",
+          "code": "for i in range(1, 10):\n    for j in range(1, i+1):\n        print(j, \"×\", i, \"=\", i*j, end=\"  \")\n    print()",
+          "expected_input": "",
+          "expected_output": "1 × 1 = 1  \n1 × 2 = 2  2 × 2 = 4  \n1 × 3 = 3  2 × 3 = 6  3 × 3 = 9  \n1 × 4 = 4  2 × 4 = 8  3 × 4 = 12  4 × 4 = 16  \n1 × 5 = 5  2 × 5 = 10  3 × 5 = 15  4 × 5 = 20  5 × 5 = 25  \n1 × 6 = 6  2 × 6 = 12  3 × 6 = 18  4 × 6 = 24  5 × 6 = 30  6 × 6 = 36  \n1 × 7 = 7  2 × 7 = 14  3 × 7 = 21  4 × 7 = 28  5 × 7 = 35  6 × 7 = 42  7 × 7 = 49  \n1 × 8 = 8  2 × 8 = 16  3 × 8 = 24  4 × 8 = 32  5 × 8 = 40  6 × 8 = 48  7 × 8 = 56  8 × 8 = 64  \n1 × 9 = 9  2 × 9 = 18  3 × 9 = 27  4 × 9 = 36  5 × 9 = 45  6 × 9 = 54  7 × 9 = 63  8 × 9 = 72  9 × 9 = 81  ",
+          "explanation": "经典九九乘法表。内层 j 从 1 到 i，保证每行只到 i×i"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ex-7-3-1",
+          "type": "code",
+          "title": "练习 1：数字三角形",
+          "description": "用嵌套 for 输出以下三角形（共 5 行）：\n1\n12\n123\n1234\n12345\n提示：外层 for i in range(1,6)，内层 for j in range(1, i+1)，用 end=\"\" 不换行。",
+          "answer": "for i in range(1, 6):\n    for j in range(1, i+1):\n        print(j, end=\"\")\n    print()",
+          "judge_mode": "exact",
+          "test_cases": [{"input": "", "expected_output": "1\n12\n123\n1234\n12345"}]
+        },
+        {
+          "id": "ex-7-3-2",
+          "type": "code",
+          "title": "练习 2：简单的九九乘法表",
+          "description": "用嵌套 for 输出九九乘法表的前 5 行（i 从 1 到 5，每行 j 从 1 到 i，格式为 \"j×i=积\" 用空格隔开）。",
+          "answer": "for i in range(1, 6):\n    for j in range(1, i+1):\n        print(str(j) + \"×\" + str(i) + \"=\" + str(i*j), end=\" \")\n    print()",
+          "judge_mode": "exact",
+          "test_cases": [{"input": "", "expected_output": "1×1=1 \n1×2=2 2×2=4 \n1×3=3 2×3=6 3×3=9 \n1×4=4 2×4=8 3×4=12 4×4=16 \n1×5=5 2×5=10 3×5=15 4×5=20 5×5=25 "}]
+        }
+      ]
+    }
+  ],
+  "merge_exercises": []
+}
